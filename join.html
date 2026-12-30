@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<script>
+  // Phones go straight on to their own store. Computers get the page below.
+  // Link-preview fetchers stay here, so messages show this page's card and not the store's.
+  (function () {
+    var ua = navigator.userAgent;
+    if (/bot|facebookexternalhit/i.test(ua)) return;
+    if (/Android/i.test(ua)) location.replace('https://play.google.com/store/apps/details?id=com.passtheplot');
+    else if (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1))
+      location.replace('https://apps.apple.com/app/id6784109109');
+  })();
+</script>
+<title>Write a story with me · Pass the Plot</title>
+<meta property="og:title" content="Write a story with me">
+<meta property="og:description" content="Five writers, one line each. You see only two words.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://passtheplotapp.com/join-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Spectral:wght@400;600&display=swap">
+<style>
+  :root { color-scheme: light; --bg: #E7DBC1; --card: #F6EFDD; --ink: #2B2118; --soft: #5C4F3D; --line: #cdb98c; --red: #6B2A2A; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink); font: 400 17px/1.5 Spectral, Georgia, serif;
+    display: flex; justify-content: center; align-items: center; padding: 24px 16px; }
+  main { width: 100%; max-width: 380px; text-align: center; }
+  .brand { font: 600 15px/1 Fraunces, Georgia, serif; letter-spacing: 1.5px; text-transform: uppercase; color: var(--soft); margin: 0 0 14px; }
+  h1 { font: 600 32px/1.15 Fraunces, Georgia, serif; margin: 0 0 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
+  .story svg { display: block; width: 100%; height: auto; }
+  .hint { margin: 10px 0 0; color: var(--soft); font-size: 15px; }
+  .codeLabel { margin: 0; color: var(--soft); font-size: 14px; }
+  .code { display: block; margin: 2px 0 10px; font: 600 34px/1.2 Fraunces, Georgia, serif; letter-spacing: 4px; user-select: all; -webkit-user-select: all; }
+  button, .store { font: 600 17px/1 Spectral, Georgia, serif; border-radius: 999px; cursor: pointer; }
+  button { background: transparent; border: 1.5px solid var(--red); color: var(--red); padding: 10px 26px; }
+  .store { display: block; background: var(--red); color: var(--card); text-decoration: none; padding: 17px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<main>
+  <p class="brand">Pass the Plot</p>
+  <h1>Write a story with me</h1>
+
+  <div class="card story">
+    <svg viewBox="0 0 320 170" role="img" aria-label="Five writers add one line each. You see only the last two words before yours.">
+      <g fill="none" stroke-width="3.5" stroke-linecap="round">
+        <path stroke="#2B2118" d="M8 20 q9 -9 18 0 t18 0 t18 0 m14 0 q9 -9 18 0 t18 0 t18 0 t18 0 m14 0 q9 -9 18 0 t18 0 t18 0 t18 0"/>
+        <path stroke="#2E3A5C" d="M8 52 q9 -9 18 0 t18 0 t18 0 t18 0 m14 0 q9 -9 18 0 t18 0 m14 0 q9 -9 18 0 t18 0 t18 0 t18 0"/>
+        <path stroke="#7A2E2E" d="M8 84 q9 -9 18 0 t18 0 m14 0 q9 -9 18 0 t18 0 t18 0 t18 0 m14 0 q9 -9 18 0 t18 0 t18 0"/>
+        <path stroke="#33522F" d="M8 116 q9 -9 18 0 t18 0 t18 0 m14 0 q9 -9 18 0 t18 0 t18 0"/>
+      </g>
+      <text x="142" y="122" font-family="Spectral, Georgia, serif" font-size="19" fill="#33522F">the cellar.</text>
+      <text x="8" y="158" font-family="Spectral, Georgia, serif" font-size="20" fill="#5C2E52" text-decoration="underline">Your line…</text>
+    </svg>
+    <p class="hint">You see only two words.</p>
+  </div>
+
+  <div class="card" id="codeCard" hidden>
+    <p class="codeLabel">Your invite code</p>
+    <strong class="code" id="code"></strong>
+    <button type="button" id="copy">Copy</button>
+  </div>
+
+  <a class="store" id="ios" href="https://apps.apple.com/app/id6784109109">Get it for iPhone</a>
+  <a class="store" id="android" href="https://play.google.com/store/apps/details?id=com.passtheplot">Get it for Android</a>
+  <p class="hint" id="note" hidden>Enter your code when you sign up.</p>
+</main>
+<script>
+  (function () {
+    var ua = navigator.userAgent;
+    var isAndroid = /Android/i.test(ua);
+    var isApple = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    if (isAndroid) document.getElementById('ios').hidden = true;
+    if (isApple) document.getElementById('android').hidden = true;
+
+    // Only a well-formed invite code is ever shown: six letters and numbers.
+    var code = (new URLSearchParams(location.search).get('c') || '').toUpperCase();
+    if (!/^[A-Z0-9]{6}$/.test(code)) return;
+    document.getElementById('code').textContent = code;
+    document.getElementById('codeCard').hidden = false;
+    document.getElementById('note').hidden = false;
+
+    var button = document.getElementById('copy');
+    function done() { button.textContent = 'Copied ✓'; }
+    // Some in-app browsers refuse the clipboard: select the code and copy it the older way.
+    function selectAndCopy() {
+      window.getSelection().selectAllChildren(document.getElementById('code'));
+      if (document.execCommand('copy')) done();
+    }
+    function copy() {
+      if (navigator.clipboard) navigator.clipboard.writeText(code).then(done, selectAndCopy);
+      else selectAndCopy();
+    }
+    button.addEventListener('click', copy);
+    // Going to the store takes the code along, ready to paste at sign-up.
+    document.getElementById('ios').addEventListener('click', copy);
+    document.getElementById('android').addEventListener('click', copy);
+  })();
+</script>
+</body>
+</html>
